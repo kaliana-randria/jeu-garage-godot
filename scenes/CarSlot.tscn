@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://hhwk7shnjq5g"]
+
+[ext_resource type="Script" uid="uid://cl1g1btfqccr0" path="res://scripts/CarSlot.gd" id="1_pbemx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0qvtn"]
+size = Vector2(200, 212)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bbeg"]
+size = Vector2(349.33334, 342.6667)
+
+[node name="CarSlot" type="Node2D"]
+light_mask = 2
+visibility_layer = 2
+scale = Vector2(1.5, 1.5)
+script = ExtResource("1_pbemx")
+
+[node name="Collision" type="StaticBody2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision"]
+light_mask = 2
+visibility_layer = 2
+shape = SubResource("RectangleShape2D_0qvtn")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(-2, 0)
+shape = SubResource("RectangleShape2D_6bbeg")
+
+[node name="SlotSprite" type="Sprite2D" parent="."]
+modulate = Color(0.72156864, 0.6392157, 0.3764706, 0.72156864)
+scale = Vector2(200, 150)
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = -70.0
+text = "Libre"
+horizontal_alignment = 1
+
+[node name="CarContainer" type="Node2D" parent="."]

@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://b84yu1lbp15hy"]
+
+[ext_resource type="Script" uid="uid://cmhalpu62hutv" path="res://scripts/Car.gd" id="1_qt2eu"]
+[ext_resource type="Texture2D" uid="uid://q4y2ax2vfoyd" path="res://assets/game/voitures/default-voiture.png" id="2_50v30"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qt2eu"]
+radius = 55.333336
+height = 176.0
+
+[node name="Car" type="Node2D"]
+light_mask = 2
+visibility_layer = 2
+script = ExtResource("1_qt2eu")
+
+[node name="CarSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_50v30")
+
+[node name="RepairInfo" type="Label" parent="."]
+offset_left = 55.0
+offset_top = -89.0
+offset_right = 217.0
+offset_bottom = -66.0
+text = "Interventions à faire:"
+
+[node name="InterventionsList" type="Label" parent="."]
+offset_left = 57.0
+offset_top = -50.0
+offset_right = 225.0
+offset_bottom = -16.0
+text = "..."
+
+[node name="Collision" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision"]
+light_mask = 2
+visibility_layer = 2
+scale = Vector2(1.5, 1.5)
+shape = SubResource("CapsuleShape2D_qt2eu")

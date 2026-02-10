@@ -1,0 +1,28 @@
+# Configuration des inputs pour le projet
+# À ajouter dans Project -> Project Settings -> Input Map
+
+# Inputs déjà présents par défaut dans Godot:
+# - ui_left: Flèche gauche, Q, A
+# - ui_right: Flèche droite, D
+# - ui_up: Flèche haut, Z, W
+# - ui_down: Flèche bas, S
+# - ui_cancel: Echap
+
+# Inputs à ajouter manuellement:
+
+## CONTRÔLES PERSONNAGES
+# ui_pause: P, Echap (pour pause)
+# ui_select_next: Tab (changer de personnage)
+# ui_select_previous: Shift+Tab
+
+## INTERACTIONS
+# interact: E, Espace (interagir avec objets/voitures)
+# run: Shift (courir - pour plus tard)
+
+## CAMERA
+# camera_zoom_in: Molette haut, +
+# camera_zoom_out: Molette bas, -
+
+## DEBUG (optionnel)
+# debug_toggle: F3
+# debug_reload: F5

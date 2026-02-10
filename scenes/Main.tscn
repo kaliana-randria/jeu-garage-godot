@@ -1,0 +1,92 @@
+[gd_scene load_steps=8 format=3 uid="uid://c3k78tno5ie0x"]
+
+[ext_resource type="PackedScene" uid="uid://baq8p6pq4l85m" path="res://scenes/player/Garagiste.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://cc64yoce01tqv" path="res://scripts/Main.gd" id="1_rvslj"]
+[ext_resource type="Script" uid="uid://b8hc47d3h5qh4" path="res://scripts/GameManager.gd" id="2_gamemanager"]
+[ext_resource type="PackedScene" uid="uid://hhwk7shnjq5g" path="res://scenes/CarSlot.tscn" id="3_carslot"]
+[ext_resource type="Script" uid="uid://eukrpn4yy3xt" path="res://scripts/Firebasemanager.gd" id="3_nxtc6"]
+[ext_resource type="Texture2D" uid="uid://4l02i6it78nj" path="res://assets/game/garages/3slot-garage.jpg" id="4_nxtc6"]
+[ext_resource type="PackedScene" uid="uid://cp6e511focqtg" path="res://scenes/ui.tscn" id="6_c01mt"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_rvslj")
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("2_gamemanager")
+
+[node name="FirebaseManager" type="Node" parent="."]
+script = ExtResource("3_nxtc6")
+
+[node name="backgroung" type="Sprite2D" parent="."]
+position = Vector2(573.00006, 359)
+scale = Vector2(0.94607955, 0.94607985)
+texture = ExtResource("4_nxtc6")
+
+[node name="CarSlot1" parent="." instance=ExtResource("3_carslot")]
+position = Vector2(-2, 429)
+scale = Vector2(1.2, 1.2)
+
+[node name="CarSlot2" parent="." instance=ExtResource("3_carslot")]
+position = Vector2(644, 416)
+scale = Vector2(1.2, 1.2)
+slot_id = 1
+
+[node name="CarSlot3" parent="." instance=ExtResource("3_carslot")]
+position = Vector2(1231, 427)
+scale = Vector2(1.2, 1.2)
+slot_id = 1
+
+[node name="UI" parent="." instance=ExtResource("6_c01mt")]
+
+[node name="Garagiste" parent="." instance=ExtResource("1_player")]
+position = Vector2(404, 147)
+scale = Vector2(0.9, 0.9)
+
+[node name="Camera2D" type="Camera2D" parent="Garagiste"]
+position = Vector2(-20, 116.666626)
+scale = Vector2(1.6666666, 1.6666666)
+offset = Vector2(0, -43)
+limit_left = -699
+limit_top = -367
+limit_right = 1853
+limit_bottom = 1073
+
+[node name="mur" type="StaticBody2D" parent="."]
+collision_layer = 4
+
+[node name="Mur" type="CollisionPolygon2D" parent="mur"]
+position = Vector2(-758.3511, -744.00256)
+scale = Vector2(2.4788983, 2.483212)
+polygon = PackedVector2Array(-61, -5, -67, 723, 624, 922, 942.4957, 732.1173, 307.13284, 734.9363, 149.8049, 733.32544, 230.4859, 706.74695, 290.18985, 689.02795, 298.25793, 639.09265, 147.78787, 626.6088, 152.62874, 580.70056, 159.08322, 518.6841, 188.12837, 519.0868, 196.19647, 417.2026, 207.89522, 369.28082, 234.11655, 353.17264, 310.7635, 354.38074, 422.9101, 359.6159, 426.13733, 337.06445, 431.785, 332.23203, 485.84128, 329.8158, 503.18768, 357.19968, 687.5438, 363.64294, 870.6897, 365.65646, 888.43945, 374.11325, 916.67786, 521.9057, 884.4054, 631.4413, 781.94055, 641.9116, 785.1678, 732.1173, 1209, 726, 1206, -4)
+
+[node name="caisse" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="caisse"]
+position = Vector2(-699.23267, -544.637)
+scale = Vector2(2.0858433, 2.2432168)
+polygon = PackedVector2Array(504.94336, 490.20544, 538.98236, 463.01236, 534.1881, 340.42053, 518.3672, 339.97476, 515.0112, 391.24042, 450.76862, 390.79462, 448.37152, 337.74582, 431.1123, 338.1916, 427.27692, 375.19202, 431.59174, 461.2292, 456.04227, 491.09705)
+
+[node name="caisse2" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="caisse2"]
+position = Vector2(-62.534515, -501.2593)
+scale = Vector2(2.0101056, 2.1617646)
+polygon = PackedVector2Array(504.94336, 490.20544, 531.5813, 462.24243, 537.05365, 329.4805, 517.1542, 329.4805, 513.1743, 391.46692, 448.0036, 388.22882, 447.50613, 329.94308, 427.1092, 329.0179, 425.61673, 368.80023, 424.12427, 453.9159, 456.04227, 491.09705)
+
+[node name="caisse3" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="caisse3"]
+position = Vector2(-567.0505, -496.00012)
+scale = Vector2(0.5549608, 2.1617649)
+polygon = PackedVector2Array(762.307, 457.03406, 708.24915, 323.347, 643.37964, 327.51025, 637.9739, 368.6803, 697.43756, 452.4082)
+
+[node name="caisse4" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="caisse4"]
+position = Vector2(1042, -493)
+scale = Vector2(0.5549608, 2.1617649)
+polygon = PackedVector2Array(641.4868, 455.18365, 706.3562, 363.5918, 697.3467, 313.63263, 623.4675, 322.42175, 612.656, 367.29248, 573.0134, 455.18365)
